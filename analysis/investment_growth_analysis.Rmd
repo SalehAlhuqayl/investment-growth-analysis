@@ -74,7 +74,7 @@ library(tidyverse)
 
 ```{r}
 # Read the CSV file containing Tadawul All-Share Index data
-DF_Tad<-read_csv('Tadawul_Index.csv', col_names = TRUE)
+DF_Tad<-read_csv('../data/tadawul_index.csv', col_names = TRUE)
 
 # Select the 'Date' and 'High' columns from the dataframe
 DF_TadCl<-select(DF_Tad,'Date','High')
@@ -128,7 +128,7 @@ capital increases)
 ### Read Gold Futures data
 ```{r}
 # Read the CSV file containing Gold Futures data
-DF_Gold <- read_csv('Gold_Futures_Index.csv', col_names = TRUE)
+DF_Gold <- read_csv('../data/gold_futures_index.csv', col_names = TRUE)
 
 # Select the 'Date' and 'High' columns from the dataframe
 DF_Gold <- select(DF_Gold, 'Date', 'High')

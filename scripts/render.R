@@ -4,8 +4,8 @@ suppressPackageStartupMessages({
   library(rmarkdown)
 })
 
-input <- "Test 2.Rmd"
-output <- "analysis.html"
+input <- "../analysis/investment_growth_analysis.Rmd"
+output <- "../analysis/analysis.html"
 
 if (!file.exists(input)) {
   stop(sprintf("Input file not found: %s", input))

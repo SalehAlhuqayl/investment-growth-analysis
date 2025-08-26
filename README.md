@@ -8,12 +8,12 @@ A concise, reproducible analysis comparing the growth of a 1,000 SAR investment 
 - **Method**: Monthly percent change is computed from the High price series; cumulative growth is applied to a constant initial capital (1,000 SAR).
 
 ### Data
-- `Tadawul_Index.csv`: Monthly index data sourced from Yahoo Finance.
-- `Gold_Futures_Index.csv`: Monthly futures data sourced from Investing.com.
+- `data/tadawul_index.csv`: Monthly index data sourced from Yahoo Finance.
+- `data/gold_futures_index.csv`: Monthly futures data sourced from Investing.com.
 - Index values are taken from the first day of each calendar month and use the High column in this analysis.
 
 ### Analysis File
-- `Test 2.Rmd`: R Markdown with code and narrative for the full analysis, including:
+- `analysis/investment_growth_analysis.Rmd`: R Markdown with code and narrative for the full analysis, including:
   - Data loading and cleaning (tidyverse)
   - Cumulative investment growth calculation
   - Individual and combined growth plots
@@ -25,9 +25,14 @@ A concise, reproducible analysis comparing the growth of a 1,000 SAR investment 
    install.packages(c("tidyverse", "rmarkdown"))
    ```
 2) Render the analysis to HTML:
-   ```r
-   rmarkdown::render("Test 2.Rmd", output_format = "html_document", output_file = "analysis.html")
-   ```
+   - From R:
+     ```r
+     rmarkdown::render("analysis/investment_growth_analysis.Rmd", output_format = "html_document", output_file = "analysis/analysis.html")
+     ```
+   - Or via script:
+     ```bash
+     Rscript scripts/render.R
+     ```
    - PDF/Word require additional tooling (LaTeX/Word). If LaTeX is not installed, render HTML only.
 
 ### Reproducibility Notes
@@ -38,10 +43,15 @@ A concise, reproducible analysis comparing the growth of a 1,000 SAR investment 
 - `README.md` — You are here
 - `.gitignore` — Common R/OS ignores
 - `LICENSE` — MIT License
-- `render.R` — Helper script to render the Rmd to HTML
-- `Test 2.Rmd` — Main analysis document
-- `Tadawul_Index.csv`, `Gold_Futures_Index.csv` — Source data
-- Optional reference documents: case study and presentation PDFs/DOCX
+- `analysis/` — Main analysis Rmd and generated HTML
+  - `investment_growth_analysis.Rmd`
+  - `analysis.html` (generated)
+- `data/` — Source data
+  - `tadawul_index.csv`
+  - `gold_futures_index.csv`
+- `scripts/` — Helper scripts
+  - `render.R` — RMarkdown render script
+- `docs/` — Reference documents (case study, presentation)
 
 ### How to publish on GitHub
 After creating an empty repository on GitHub, run the commands below from this folder (replace the URL with your repo URL):
