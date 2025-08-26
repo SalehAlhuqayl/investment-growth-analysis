@@ -1,0 +1,220 @@
+---
+title: " Case Study: Investment Growth Analysis of Tadawul All-Share Index and Gold
+  Futures"
+output:
+  html_document:
+    toc: yes
+  word_document:
+    toc: yes
+  pdf_document:
+    toc: yes
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+
+## Introduction:
+
+This comprehensive case study meticulously examines the investment
+growth of 1000 Saudi Riyals in both Gold Futures and the Tadawul
+All-Share Index. Conducted from November 1998 to May 2023, the study
+aims to compare and analyze the historical performance of these two
+distinct investment avenues. Notably, our analysis of the Tadawul
+All-Share Index does not consider annual distributions, estimated at 4%
+annually, and periodic capital increases for major companies due to
+practical challenges. Consequently, the final investment amount is
+assumed to be higher than anticipated.
+
+The primary objective is to provide insights into the performance of
+Gold Futures and the Tadawul All-Share Index as investment options and
+determine which proves more financially advantageous. By delving into
+the data and trends over this significant timeframe, the study seeks to
+offer a nuanced understanding of the growth dynamics in these markets.
+This comparative analysis holds relevance for investors seeking informed
+decision-making in diversifying their portfolios and maximizing returns.
+
+### Data Sources:
+
+-   **Tadawul All-Share Index:** Information obtained from "Yahoo
+    Finance," spanning from November 1998 to May 2023.
+-   **Gold Futures:** Information sourced from "investing.com," spanning
+    from November 1998 to May 2023.
+-   \*\*Note: The index values are based on the highest value on the
+    first day of each calendar month.
+
+### Methodology:
+
+1.  **Data Analysis:**
+    -   Calculate the monthly investment growth for both Tadawul
+        All-Share Index and Gold Futures.
+2.  **Adjustments for Tadawul All-Share Index:**
+    -   Acknowledge that the final outcome does not account for annual
+        distributions, estimated at 4% annually.
+    -   Recognize the periodic capital increase for major companies in
+        Tadawul, considering the difficulty of implementation.
+    -   Assume that the final investment amount could be higher than
+        expected due to these unaccounted factors.
+3.  **Results:**
+    -   Compare the final investment values for both Tadawul All-Share
+        Index and Gold Futures in May 2023.
+4.  **Conclusion:**
+    -   Evaluate which investment option is more lucrative, considering
+        the adjustments for Tadawul All-Share Index.
+
+## The Code:
+
+### Load necessary libraries
+
+```{r}
+library(tidyverse)
+```
+
+### Read Tadawul All-Share Index data
+
+```{r}
+# Read the CSV file containing Tadawul All-Share Index data
+DF_Tad<-read_csv('Tadawul_Index.csv', col_names = TRUE)
+
+# Select the 'Date' and 'High' columns from the dataframe
+DF_TadCl<-select(DF_Tad,'Date','High')
+
+# Convert the 'Date' column to Date format
+DF_TadCl$Date <- as.Date(DF_TadCl$Date, format = "%m/%d/%Y")
+
+# Arrange the dataframe in ascending order based on the 'Date' column
+DF_TadCl <- DF_TadCl %>% arrange(Date)
+
+# Calculate the daily percentage change in the 'High' column
+DF_TadCled <- DF_TadCl %>% mutate(Change = (High - lag(High)) / lag(High))
+
+# Set the change in the first row to 0
+DF_TadCled <- DF_TadCled %>% mutate(Change = ifelse(row_number() == 1, 0, Change))
+
+# Create columns for initial investment, and cumulative investment growth
+DF_TadCled <- DF_TadCled %>% mutate(Investment = 1000, InvestmentGrowth = Investment * cumprod(1 + Change))
+```
+
+#### Plotting Tadawul All-Share Index Investment Growth
+
+```{r}
+ggplot() +
+  geom_line(data = DF_TadCled, aes(x = Date, y = InvestmentGrowth, color = "Tadawul Index")) +
+  geom_point(data = DF_TadCled, aes(x = Date, y = InvestmentGrowth, color = "Tadawul Index")) +
+  labs(title = "Investment Growth Comparison with Tadawul Index",
+       x = "Date",
+       y = "Investment Growth",
+       color = "Index") +
+  scale_color_manual(values = c("Tadawul Index" = "blue")) +
+  theme_minimal()
+
+```
+
+#### ROI Calculation for Tadawul All-Share Index:
+
+##### Tadawul All-Share Index:
+
+-Initial Investment: 1000 Saudi Riyals 
+
+-Final Investment (May 2023): 7418.0443 Saudi Riyals ≈ 641.80% 
+
+(**Note:**This figure does not account for annual distributions and periodic
+capital increases)
+
+##### ROI Formula:
+\[ \text{ROI} = \small \left( \frac{\text{Final Investment} - \text{Initial Investment}}{\text{Initial Investment}} \right) \times 100 \]
+
+
+### Read Gold Futures data
+```{r}
+# Read the CSV file containing Gold Futures data
+DF_Gold <- read_csv('Gold_Futures_Index.csv', col_names = TRUE)
+
+# Select the 'Date' and 'High' columns from the dataframe
+DF_Gold <- select(DF_Gold, 'Date', 'High')
+
+# Convert the 'Date' column to Date format
+DF_Gold$Date <- as.Date(DF_Gold$Date, format = "%m/%d/%Y")
+
+# Arrange the dataframe in ascending order based on the 'Date' column
+DF_GoldCled <- DF_Gold %>% arrange(Date)
+
+# Calculate the daily percentage change in the 'High' column
+DF_GoldCled <- DF_GoldCled %>% mutate(Change = (High - lag(High)) / lag(High))
+
+# Set the change in the first row to 0
+DF_GoldCled <- DF_GoldCled %>% mutate(Change = ifelse(row_number() == 1, 0, Change))
+
+# Create columns for initial investment, and cumulative investment growth
+DF_GoldCled <- DF_GoldCled %>% mutate(Investment = 1000, InvestmentGrowth = Investment * cumprod(1 + Change))
+```
+
+
+#### Plotting Gold Futures Index Investment Growth
+```{r}
+
+ggplot() +
+  geom_line(data = DF_GoldCled, aes(x = Date, y = InvestmentGrowth, color = "Gold Futures Index")) +
+  geom_point(data = DF_GoldCled, aes(x = Date, y = InvestmentGrowth, color = "Gold Futures Index")) +
+  labs(title = "Investment Growth Comparison with Gold Futures Index",
+       x = "Date",
+       y = "Investment Growth",
+       color = "Index") +
+  scale_color_manual(values = c("Gold Futures Index" = "red")) +
+  theme_minimal()
+
+```
+#### ROI Calculation for Gold Futures:
+
+- Initial Investment: 1000 Saudi Riyals
+
+- Final Investment (May 2023): 7007.3333 Saudi Riyals ≈600.73%
+
+##### ROI Formula:
+\[ \text{ROI} = \small \left( \frac{\text{Final Investment} - \text{Initial Investment}}{\text{Initial Investment}} \right) \times 100 \]
+
+### Plot the investment growth over time for Tadawul and Gold indices
+```{r}
+ggplot() +
+  geom_line(data = DF_TadCled, aes(x = Date, y = InvestmentGrowth, color = "Tadawul Index")) +
+  geom_point(data = DF_TadCled, aes(x = Date, y = InvestmentGrowth, color = "Tadawul Index")) +
+  geom_line(data = DF_GoldCled, aes(x = Date, y = InvestmentGrowth, color = "Gold Futures Index")) +
+  geom_point(data = DF_GoldCled, aes(x = Date, y = InvestmentGrowth, color = "Gold Futures Index")) +
+  labs(title = "Investment Growth Comparison",
+       x = "Date",
+       y = "Investment Growth",
+       color = "Index") +
+  scale_color_manual(values = c("Tadawul Index" = "blue", "Gold Futures Index" = "orange")) +
+  theme_minimal()
+```
+
+## Analysis:
+
+### Tadawul All-Share Index:
+The Tadawul All-Share Index demonstrated robust growth over the analyzed period, with the final investment reaching 7418.0443 Saudi Riyals in May 2023. It is important to note that this figure does not incorporate annual distributions and periodic capital increases, potentially underestimating the actual investment outcome. The index's performance reflects the strength of the Saudi Arabian stock market and its resilience to various economic conditions.
+
+### Gold Futures:
+Gold Futures, while considered a traditional safe-haven asset, exhibited a final investment value of 7007.3333 Saudi Riyals in May 2023. The performance of gold, influenced by global economic factors and market sentiment, showcases its role as a hedge against volatility. However, the growth in this case was outpaced by the Tadawul All-Share Index during the specified timeframe.
+
+## Conclusion:
+
+In assessing the performance of the Tadawul All-Share Index and Gold Futures, it becomes evident that the Tadawul All-Share Index outperformed Gold Futures in terms of investment growth over the period from November 1998 to May 2023. Despite the Tadawul All-Share Index's final figure not accounting for annual distributions and periodic capital increases, its growth surpassed that of Gold Futures.
+
+Additionally, investors should consider the inherent differences in risk and market dynamics associated with stocks and commodities. The choice between these investment options depends not only on historical performance but also on individual risk tolerance, investment goals, and market outlook.
+
+## Author's Note:
+
+
+
+##### **About me:**
+
+*I am Saleh Alhuqayl, a modest enthusiast of literature and a devoted reader, ardently drawn to the profound domains of economics and technology. I am currently engaged in the pursuit of a degree in computer science with a specialization in data science at Majmaah University.*
+
+---
+
+##### **Personal Accounts:**
+
+- [Twitter](https://twitter.com/SalehAlhuqayl)
+- [LinkedIn](https://www.linkedin.com/in/SalehAlhuqayl)
+
+

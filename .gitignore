@@ -1,0 +1,22 @@
+# R related
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Rprofile
+*.Rproj
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Misc
+.quarto/
+.vscode/
+.idea/
+*.tmp
+*.log
+
+
